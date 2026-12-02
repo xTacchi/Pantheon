@@ -46,7 +46,7 @@ const MEDIOS = [
   // El RSS de canalred.tv está vacío; sus noticias son de Diario Red (misma editora, según los avisos legales).
   {
     id: 'canalred', nombre: 'Canal Red', feed: 'https://www.diario-red.com/rss/',
-    ua: 'Pantheon/1.0 (+https://github.com/TheGuillermo123/Pantheon)',
+    ua: 'Pantheon/1.0 (+https://github.com/xTacchi/Pantheon)',
     soloLocal: true, // Diario Red usa Cloudflare y rechaza a los servidores de GitHub
     propiedad: {
       grupo: 'Agitprop Comunicación y Análisis Político, S.L.',
