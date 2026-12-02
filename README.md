@@ -26,7 +26,8 @@ Diario Red usa Cloudflare y rechaza a los servidores de GitHub (responde con un 
 
 - `node scripts/actualizar.mjs` en un PC descarga Canal Red y guarda sus noticias en `datos-locales/canalred.json`, que sí está en el repositorio.
 - En GitHub, el script lee ese archivo en vez de descargarlo.
-- `scripts/subir-canalred.ps1` hace todo el ciclo (descargar, commit y push si hay novedades). Puede programarse en el Programador de tareas de Windows.
+- `scripts/subir-canalred.ps1` hace todo el ciclo (descargar, commit y push si hay novedades).
+- `scripts/programar-canalred.ps1` crea la tarea de Windows "Pantheon - Canal Red", que lo ejecuta oculta cada 30 minutos y al iniciar sesión (con `-Quitar` se elimina). Su registro queda en `registro/canalred.log`. Solo funciona con el PC encendido y con la sesión iniciada.
 - Si el archivo lleva más de 6 horas sin actualizarse, la web avisa de que Canal Red está desactualizado.
 
 ## Probarlo en local
