@@ -1,0 +1,42 @@
+# PANTHEON
+
+Portada de noticias y datos oficiales, con estética inspirada en NieR:Automata.
+
+- **Noticias**: los últimos titulares de El País, El Mundo y Canal Red (esta, a través de Diario Red). Cada tarjeta enlaza al artículo original.
+- **Datos**: indicadores del INE y de Eurostat (economía, vivienda y salarios). Cada cifra indica su serie y enlaza a la tabla oficial.
+- **Fichas de medios**: propiedad, línea editorial y fuentes de cada medio.
+
+Pantheon solo muestra titulares, un extracto corto y una miniatura, siempre con enlace al medio. Si algún medio prefiere que no aparezca, basta con quitarlo de `scripts/actualizar.mjs`.
+
+## Cómo funciona
+
+No hay servidor. Es una web estática (`docs/`) y dos scripts que la rellenan:
+
+| Archivo | Qué hace |
+|---|---|
+| `scripts/actualizar.mjs` | Lee los RSS de los medios y genera `docs/noticias.json` y `docs/noticias.js`. |
+| `scripts/datos.mjs` | Descarga series del INE y Eurostat y genera `docs/datos.json` y `docs/datos.js`. |
+| `docs/medios.js` | Información de cada medio (a mano, con sus fuentes). |
+| `docs/index.html` | La página. |
+| `.github/workflows/publicar.yml` | Cada 30 minutos (y en cada cambio) ejecuta los scripts y publica en GitHub Pages. |
+
+## Probarlo en local
+
+Hace falta Node 18 o superior.
+
+```powershell
+node scripts/actualizar.mjs
+node scripts/datos.mjs
+python -m http.server 8000 --directory docs
+```
+
+Después, abre http://localhost:8000
+
+## Añadir cosas
+
+- **Un medio**: una entrada más en `MEDIOS` de `scripts/actualizar.mjs` (comprueba antes que su RSS tenga noticias) y su ficha en `docs/medios.js`.
+- **Un indicador**: una entrada más en `INDICADORES` de `scripts/datos.mjs`.
+
+## Principio de los datos
+
+Lo que aparece lleva su fuente. Si algo no se pudo comprobar, la propia web lo dice. Las orientaciones políticas son clasificaciones citadas de otras fuentes, no un juicio sobre ningún medio.

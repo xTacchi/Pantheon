@@ -1,0 +1,57 @@
+name: Publicar web
+
+# Se ejecuta:
+#  - cada vez que se sube un cambio a la rama main,
+#  - cada 30 minutos (para refrescar noticias y datos),
+#  - a mano, desde la pestaña Actions ("Run workflow").
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Respaldo: si un medio o instituto no responde, los scripts reutilizan lo último publicado.
+      - name: Recuperar los datos publicados anteriormente
+        run: |
+          base="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          for f in noticias.json datos.json; do
+            curl -fsS --max-time 30 "$base/$f" -o "docs/$f" || rm -f "docs/$f"
+          done
+
+      - name: Descargar titulares
+        run: node scripts/actualizar.mjs
+
+      - name: Descargar datos oficiales (INE y Eurostat)
+        run: node scripts/datos.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

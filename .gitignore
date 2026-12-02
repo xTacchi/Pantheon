@@ -1,0 +1,11 @@
+# Bocetos de diseño (pesados y solo de trabajo)
+design/
+
+# Datos generados: los crea el workflow al publicar y los scripts en local
+docs/noticias.json
+docs/noticias.js
+docs/datos.json
+docs/datos.js
+
+node_modules/
+.claude/

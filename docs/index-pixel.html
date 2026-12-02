@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PANTHEON · Las noticias de hoy</title>
+<meta name="description" content="Pantheon recopila los últimos titulares de varios medios. Pulsa una noticia para leerla en su web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<style>
+  :root {
+    --papel: #d7cfb8;
+    --papel-2: #c3b99e;
+    --tinta: #2b2620;
+    --rojo: #7a211c;
+    --pixel: 'Press Start 2P', monospace;
+    --etiqueta: 'Silkscreen', 'Press Start 2P', monospace;
+    --texto: 'VT323', monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: #3a342b; }
+  body { margin: 0; padding: 18px; color: var(--tinta); font-family: var(--texto); -webkit-font-smoothing: none; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Marco doble de píxeles */
+  .hoja { position: relative; max-width: 1240px; margin: 0 auto; background: var(--papel); padding: 40px 44px 34px; }
+  .hoja::before { content: ""; position: absolute; inset: 10px; border: 6px solid var(--tinta); pointer-events: none; }
+  .hoja::after  { content: ""; position: absolute; inset: 20px; border: 2px solid var(--tinta); pointer-events: none; }
+  .hoja > * { position: relative; z-index: 1; }
+
+  /* Mástil */
+  .mastil { display: flex; align-items: center; gap: 18px; margin-top: 8px; }
+  .ladrillo { flex: 1; height: 26px; min-width: 20px;
+    background-image:
+      repeating-linear-gradient(90deg, var(--tinta) 0 10px, transparent 10px 14px),
+      repeating-linear-gradient(90deg, transparent 0 5px, var(--tinta) 5px 15px, transparent 15px 19px);
+    background-size: 100% 6px, 100% 6px; background-position: 0 3px, 0 15px; background-repeat: no-repeat; }
+  .titulo { font-family: var(--pixel); font-size: clamp(26px, 5.2vw, 58px); letter-spacing: 2px; margin: 0; white-space: nowrap; line-height: 1; padding-top: 6px; }
+
+  .franja { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); margin-top: 16px; padding: 6px 2px; font-size: 21px; letter-spacing: 1px; }
+
+  /* Filtros */
+  .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 6px; align-items: center; }
+  .filtros .lbl { font-family: var(--etiqueta); font-size: 13px; margin-right: 4px; }
+  .filtro { font-family: var(--etiqueta); font-weight: 700; font-size: 13px; letter-spacing: 1px; cursor: pointer; background: var(--papel); color: var(--tinta); border: 3px solid var(--tinta); padding: 7px 12px 6px; box-shadow: 4px 4px 0 var(--tinta); }
+  .filtro:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--tinta); }
+  .filtro[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+  .filtro:focus-visible, .nota:focus-visible { outline: 3px dashed var(--rojo); outline-offset: 3px; }
+
+  /* Rejilla de noticias */
+  .portada { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 22px; }
+  .nota { display: flex; flex-direction: column; background: var(--papel); border: 3px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta); transition: transform .08s steps(2), box-shadow .08s steps(2); }
+  .nota:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--tinta); }
+  .nota:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--tinta); }
+
+  .foto { position: relative; aspect-ratio: 16 / 10; background: var(--papel-2); border-bottom: 3px solid var(--tinta); overflow: hidden; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .15s steps(3); }
+  .nota:hover .foto img { filter: brightness(1.08); }
+  .foto.sin-foto { background-image: repeating-linear-gradient(45deg, var(--papel-2) 0 8px, #b3a98d 8px 16px); }
+  .medio { position: absolute; left: 0; top: 0; z-index: 2; background: var(--tinta); color: var(--papel); font-family: var(--etiqueta); font-weight: 700; font-size: 12px; letter-spacing: 1px; padding: 5px 9px 4px; }
+
+  .cuerpo { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
+  .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 18px; color: var(--rojo); text-transform: uppercase; letter-spacing: 1px; }
+  .meta span:last-child { color: var(--tinta); white-space: nowrap; }
+  .nota h2 { font-family: var(--texto); font-weight: 400; font-size: 31px; line-height: 1.02; margin: 6px 0 0; }
+  .nota p { font-size: 21px; line-height: 1.12; margin: 9px 0 0; color: #3d362d; }
+  .leer { margin-top: auto; padding-top: 12px; font-family: var(--etiqueta); font-size: 11px; letter-spacing: 1px; }
+  .leer::after { content: " ►"; }
+  .nota:hover .leer { color: var(--rojo); }
+
+  /* Noticia principal */
+  .nota.grande { grid-column: 1 / -1; flex-direction: row; }
+  .nota.grande .foto { flex: 1.35; aspect-ratio: auto; min-height: 340px; border-bottom: 0; border-right: 3px solid var(--tinta); }
+  .nota.grande .cuerpo { flex: 1; padding: 20px 24px 20px; }
+  .nota.grande h2 { font-size: clamp(38px, 4.2vw, 56px); margin-top: 10px; }
+  .nota.grande p { font-size: 26px; margin-top: 14px; }
+  .nota.grande .meta { font-size: 21px; }
+  .nota.grande .leer { font-size: 13px; }
+  .nota.grande.sin-foto-grande { flex-direction: column; }
+
+  .vacio { grid-column: 1 / -1; text-align: center; font-size: 28px; padding: 40px 0; border: 3px dashed var(--tinta); }
+
+  .pie { margin-top: 34px; border-top: 3px solid var(--tinta); padding-top: 12px; text-align: center; font-size: 20px; letter-spacing: 1px; line-height: 1.2; }
+  .pie small { display: block; font-size: 18px; opacity: .75; margin-top: 4px; }
+  .aviso { background: var(--rojo); color: var(--papel); padding: 4px 10px; margin-top: 10px; font-size: 20px; }
+
+  @media (max-width: 980px) {
+    .portada { grid-template-columns: repeat(2, 1fr); }
+    .nota.grande { flex-direction: column; }
+    .nota.grande .foto { border-right: 0; border-bottom: 3px solid var(--tinta); min-height: 0; aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 8px; }
+    .hoja { padding: 30px 22px 26px; }
+    .hoja::before { inset: 5px; border-width: 4px; }
+    .hoja::after { inset: 12px; }
+    .ladrillo { display: none; }
+    .mastil { justify-content: center; }
+    .portada { grid-template-columns: 1fr; gap: 22px; }
+    .nota h2 { font-size: 30px; }
+    .franja { font-size: 18px; justify-content: center; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nota, .filtro, .foto img { transition: none; } }
+  noscript { display: block; text-align: center; font-size: 26px; padding: 30px 0; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <div class="mastil">
+      <div class="ladrillo" aria-hidden="true"></div>
+      <h1 class="titulo">PANTHEON</h1>
+      <div class="ladrillo" aria-hidden="true"></div>
+    </div>
+    <div class="franja">
+      <span id="fecha">—</span>
+      <span id="actualizado">—</span>
+      <span>EJEMPLAR GRATUITO</span>
+    </div>
+  </header>
+
+  <nav class="filtros" id="filtros" aria-label="Filtrar por medio"></nav>
+
+  <main class="portada" id="portada" aria-live="polite">
+    <div class="vacio">Cargando titulares…</div>
+  </main>
+  <noscript>Esta portada necesita JavaScript para mostrar las noticias.</noscript>
+
+  <footer class="pie">
+    — PANTHEON SOLO MUESTRA TITULARES Y UN EXTRACTO · LAS NOTICIAS SON DE SUS AUTORES —
+    <small>Pulsa una noticia para leerla completa en la web del medio.</small>
+    <div class="aviso" id="aviso" hidden></div>
+  </footer>
+</div>
+
+<script src="noticias.js"></script>
+<script>
+(() => {
+  const datos = window.PANTHEON;
+  const $ = (id) => document.getElementById(id);
+  const portada = $('portada');
+
+  if (!datos || !datos.noticias || !datos.noticias.length) {
+    portada.innerHTML = '<div class="vacio">No hay noticias todavía.<br>Ejecuta <b>node scripts/actualizar.mjs</b>.</div>';
+    return;
+  }
+
+  const MESES = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  const DIAS = ['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+  const hoy = new Date();
+  $('fecha').textContent = `${DIAS[hoy.getDay()]} ${hoy.getDate()} ${MESES[hoy.getMonth()]} ${hoy.getFullYear()}`;
+  const act = new Date(datos.actualizado);
+  $('actualizado').textContent = 'ACTUALIZADO ' + act.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+  function hace(iso) {
+    if (!iso) return '';
+    const min = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+    if (min < 2) return 'AHORA';
+    if (min < 60) return `HACE ${min} MIN`;
+    const h = Math.round(min / 60);
+    if (h < 24) return `HACE ${h} H`;
+    const d = Math.round(h / 24);
+    return `HACE ${d} ${d === 1 ? 'DÍA' : 'DÍAS'}`;
+  }
+
+  function el(tag, clase, texto) {
+    const e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+
+  function tarjeta(n, grande) {
+    const a = el('a', 'nota' + (grande ? ' grande' : ''));
+    a.href = n.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', `${n.titulo} — leer en ${n.medioNombre}`);
+
+    const foto = el('div', 'foto' + (n.imagen ? '' : ' sin-foto'));
+    if (n.imagen) {
+      const img = document.createElement('img');
+      img.src = n.imagen; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', () => { img.remove(); foto.classList.add('sin-foto'); });
+      foto.append(img);
+    }
+    foto.append(el('span', 'medio', n.medioNombre.toUpperCase()));
+    a.append(foto);
+
+    const cuerpo = el('div', 'cuerpo');
+    const meta = el('div', 'meta');
+    meta.append(el('span', null, n.seccion || 'Actualidad'), el('span', null, hace(n.fecha)));
+    cuerpo.append(meta, el('h2', null, n.titulo));
+    if (n.resumen) cuerpo.append(el('p', null, n.resumen));
+    cuerpo.append(el('div', 'leer', `LEER EN ${n.medioNombre.toUpperCase()}`));
+    a.append(cuerpo);
+    return a;
+  }
+
+  function pintar(filtro) {
+    const lista = datos.noticias.filter((n) => filtro === 'todos' || n.medio === filtro);
+    portada.replaceChildren();
+    if (!lista.length) { portada.append(el('div', 'vacio', 'Este medio no ha respondido ahora mismo.')); return; }
+    // La principal es la más reciente que tenga foto.
+    const iPrincipal = Math.max(0, lista.findIndex((n) => n.imagen));
+    const principal = lista[iPrincipal];
+    portada.append(tarjeta(principal, true));
+    lista.filter((_, i) => i !== iPrincipal).forEach((n) => portada.append(tarjeta(n, false)));
+  }
+
+  const filtros = $('filtros');
+  filtros.append(el('span', 'lbl', 'MEDIOS:'));
+  const opciones = [{ id: 'todos', nombre: 'Todos' }, ...datos.medios];
+  opciones.forEach((m, i) => {
+    const b = el('button', 'filtro', m.nombre.toUpperCase());
+    b.type = 'button';
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      filtros.querySelectorAll('.filtro').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      pintar(m.id);
+    });
+    filtros.append(b);
+  });
+
+  const caidos = datos.medios.filter((m) => datos.estado && datos.estado[m.id] && !datos.estado[m.id].ok);
+  if (caidos.length) {
+    const av = $('aviso'); av.hidden = false;
+    av.textContent = 'SIN RESPUESTA: ' + caidos.map((m) => m.nombre.toUpperCase()).join(', ') + ' (se muestran las últimas noticias guardadas)';
+  }
+
+  pintar('todos');
+})();
+</script>
+</body>
+</html>
