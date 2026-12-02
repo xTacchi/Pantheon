@@ -1,0 +1,27 @@
+name: Diagnóstico temporal
+
+# Archivo temporal: solo se ejecuta al subir este mismo archivo. Se borra cuando termine la prueba.
+on:
+  push:
+    paths:
+      - '.github/workflows/diagnostico.yml'
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probar Diario Red desde GitHub
+        run: |
+          echo "IP saliente: $(curl -s --max-time 10 https://api.ipify.org)"
+          probar() {
+            url="$1"; ua="$2"
+            cab=$(curl -s -o /dev/null -D - --max-time 25 -A "$ua" "$url" | tr -d '\r' | grep -iE '^(HTTP/|server:|cf-ray:|cf-mitigated:|content-type:|location:|x-.*block.*:)' | tr '\n' ' ')
+            echo "::notice title=diag::[$ua] $url => $cab"
+          }
+          for ua in "Pantheon/1.0 (+https://github.com/TheGuillermo123/Pantheon)" "curl/8.5.0"; do
+            probar "https://www.diario-red.com/rss/" "$ua"
+            probar "https://www.canalred.tv/rss/" "$ua"
+            probar "https://www.diario-red.com/sitemap.news.xml.gz" "$ua"
+            probar "https://www.diario-red.com/" "$ua"
+          done
+          probar "https://www.diario-red.com/robots.txt" "Pantheon/1.0"
