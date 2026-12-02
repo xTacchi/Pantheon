@@ -46,6 +46,7 @@ const MEDIOS = [
   // El RSS de canalred.tv está vacío; sus noticias son de Diario Red (misma editora, según los avisos legales).
   {
     id: 'canalred', nombre: 'Canal Red', feed: 'https://www.diario-red.com/rss/',
+    ua: 'Pantheon/1.0 (+https://github.com/TheGuillermo123/Pantheon)',
     propiedad: {
       grupo: 'Agitprop Comunicación y Análisis Político, S.L.',
       editora: 'Agitprop Comunicación y Análisis Político, S.L. (CIF B64299779, Madrid), según el aviso legal de canalred.tv.',
@@ -136,7 +137,7 @@ function parsearFeed(xml, medio) {
 
 async function descargar(medio) {
   const r = await fetch(medio.feed, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; PantheonBot/1.0)', Accept: 'application/rss+xml, application/xml, text/xml' },
+    headers: { 'User-Agent': medio.ua ?? 'Mozilla/5.0 (compatible; PantheonBot/1.0)', Accept: 'application/rss+xml, application/xml, text/xml' },
     signal: AbortSignal.timeout(25000),
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
