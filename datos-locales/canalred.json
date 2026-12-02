@@ -1,7 +1,29 @@
 {
  "medio": "canalred",
- "actualizado": "2026-12-02T11:03:48.721Z",
+ "actualizado": "2026-12-02T16:48:12.786Z",
  "noticias": [
+  {
+   "medio": "canalred",
+   "medioNombre": "Canal Red",
+   "titulo": "El juez cita a declarar a Zapatero el 26 de febrero por las joyas y presuntos cobros por gestiones en Bolivia",
+   "resumen": "Llama a declarar por segunda vez al expresidente y también cita como imputada ese mismo día a su secretaria, Gertrudis Alcázar",
+   "imagen": "https://www.diario-red.com/media/diariored/images/2026/11/17/2026111719552088463.jpg",
+   "fecha": "2026-12-02T14:12:09.000Z",
+   "seccion": "España",
+   "autor": "Europa Press",
+   "url": "https://www.diario-red.com/espana/juez-cita-declarar-zapatero-26-febrero-joyas-presuntos-cobros-gestiones-bolivia/20261202151209081324.html"
+  },
+  {
+   "medio": "canalred",
+   "medioNombre": "Canal Red",
+   "titulo": "Tezanos anuncia su dimisión como presidente del CIS un día después de que Feijóo dijera que lo iba a cesar",
+   "resumen": "Se mantendrá en el cargo hasta que tome posesión el nuevo Gobierno que ha resultado de las elecciones del 29N",
+   "imagen": "https://www.diario-red.com/media/diariored/images/2025/07/03/2025070308530486529.jpg",
+   "fecha": "2026-12-02T12:48:32.000Z",
+   "seccion": "España",
+   "autor": "Europa Press",
+   "url": "https://www.diario-red.com/espana/tezanos-anuncia-dimision-como-presidente-cis-dia-despues-que-feijoo-dijera-que-iba-cesar/20261202134832081321.html"
+  },
   {
    "medio": "canalred",
    "medioNombre": "Canal Red",
@@ -111,28 +133,6 @@
    "seccion": "Internacional",
    "autor": "Diario Red / EP",
    "url": "https://www.diario-red.com/internacional/colonos-israelies-incendian-vandalizan-dos-iglesias-monasterio-nuevos-ataques-cisjordania/20261202000014081303.html"
-  },
-  {
-   "medio": "canalred",
-   "medioNombre": "Canal Red",
-   "titulo": "Xi Jinping recibe por vez primera en Pekín en visita de Estado al líder norcoreano Kim Jong Un",
-   "resumen": "Los dos líderes conmemoran un nuevo episodio de una \"relación inquebrantable\", 65 años después de su \"tratado de amistad\" bilateral",
-   "imagen": "https://www.diario-red.com/media/diariored/images/2026/12/01/2026120123485821820.jpg",
-   "fecha": "2026-12-02T05:00:00.000Z",
-   "seccion": "España",
-   "autor": "Diario Red / EP",
-   "url": "https://www.diario-red.com/espana/xi-jinping-recibe-vez-primera-pekin-visita-estado-lider-norcoreano-kim-jong/20261201234932081301.html"
-  },
-  {
-   "medio": "canalred",
-   "medioNombre": "Canal Red",
-   "titulo": "El alcalde de León no ve \"inteligente\" unas primarias inmediatas en el PSOE y aboga por recuperar la centralidad",
-   "resumen": "Muestra respeto a la decisión de Sánchez de dimitir y considera que es una actuación \"objetiva y justificable\" tras el resultado electoral",
-   "imagen": "https://www.diario-red.com/media/diariored/images/2026/12/01/2026120123453980127.jpg",
-   "fecha": "2026-12-02T05:00:00.000Z",
-   "seccion": "España",
-   "autor": "Europa Press",
-   "url": "https://www.diario-red.com/espana/alcalde-leon-ve-inteligente-primarias-inmediatas-psoe-aboga-recuperar-centralidad/20261201234605081299.html"
   }
  ]
 }
