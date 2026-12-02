@@ -150,7 +150,7 @@ async function descargar(medio) {
 // En GitHub el script lee ese archivo en vez de descargar. Si se queda viejo, la web lo avisa.
 const EN_NUBE = process.env.GITHUB_ACTIONS === 'true';
 const LOCALES = join(RAIZ, 'datos-locales');
-const MAX_EDAD_LOCAL_H = 6;   // a partir de aquí se considera desactualizado
+const MAX_EDAD_LOCAL_H = 8 * 24;   // el PC descarga una vez a la semana; con un día de margen
 const LATIDO_LOCAL_H = 3;     // aunque no haya novedades, se reescribe cada tanto para demostrar que sigue vivo
 
 async function guardarLocal(medio, noticias) {
@@ -189,8 +189,8 @@ resultados.forEach((r, i) => {
     noticias.push(...lista);
     const edadH = r.value.local ? (Date.now() - new Date(r.value.local.actualizado)) / 36e5 : 0;
     if (r.value.local && edadH > MAX_EDAD_LOCAL_H) {
-      estado[m.id] = { ok: false, error: `desactualizado: la última descarga desde el PC fue hace ${Math.round(edadH)} h`, conservadas: lista.length, origen: 'local' };
-      console.error(`✘ ${m.nombre}: datos locales de hace ${Math.round(edadH)} h`);
+      estado[m.id] = { ok: false, error: `desactualizado: la última descarga desde el PC fue hace ${Math.round(edadH / 24)} días`, conservadas: lista.length, origen: 'local' };
+      console.error(`✘ ${m.nombre}: datos locales de hace ${Math.round(edadH / 24)} días`);
     } else {
       estado[m.id] = { ok: true, total: lista.length, ...(r.value.local ? { origen: 'local', actualizado: r.value.local.actualizado } : {}) };
       console.log(`✔ ${m.nombre}: ${lista.length} noticias${r.value.local ? ' (datos locales)' : ''}`);
