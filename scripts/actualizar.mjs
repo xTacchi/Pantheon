@@ -47,11 +47,12 @@ const MEDIOS = [
   {
     id: 'canalred', nombre: 'Canal Red', feed: 'https://www.diario-red.com/rss/',
     ua: 'Pantheon/1.0 (+https://github.com/TheGuillermo123/Pantheon)',
+    soloLocal: true, // Diario Red usa Cloudflare y rechaza a los servidores de GitHub
     propiedad: {
       grupo: 'Agitprop Comunicación y Análisis Político, S.L.',
       editora: 'Agitprop Comunicación y Análisis Político, S.L. (CIF B64299779, Madrid), según el aviso legal de canalred.tv.',
       control: 'Canal Red nació en 2023 impulsado por Pablo Iglesias. El aviso legal no indica quiénes son los socios de la sociedad; ese dato consta en el Registro Mercantil de Barcelona (hoja B-206.435).',
-      nota: 'Las noticias de esta fuente se recogen de Diario Red, que tiene la misma editora.',
+      nota: 'Las noticias de esta fuente se recogen de Diario Red, que tiene la misma editora. Se descargan desde el ordenador del autor de Pantheon, porque Diario Red rechaza a los servidores de GitHub.',
       fuentes: [
         { etq: 'Canal Red · aviso legal', url: 'https://www.canalred.tv/estaticas/aviso-legal.html' },
         { etq: 'Diario Red · aviso legal', url: 'https://www.diario-red.com/legal/' },
@@ -144,19 +145,56 @@ async function descargar(medio) {
   return parsearFeed(await r.text(), medio).slice(0, POR_MEDIO);
 }
 
+// Medios con `soloLocal`: su web bloquea los servidores de GitHub (Cloudflare), así que se descargan
+// desde un PC normal y las noticias se guardan en datos-locales/<id>.json, que sí se sube al repositorio.
+// En GitHub el script lee ese archivo en vez de descargar. Si se queda viejo, la web lo avisa.
+const EN_NUBE = process.env.GITHUB_ACTIONS === 'true';
+const LOCALES = join(RAIZ, 'datos-locales');
+const MAX_EDAD_LOCAL_H = 6;   // a partir de aquí se considera desactualizado
+const LATIDO_LOCAL_H = 3;     // aunque no haya novedades, se reescribe cada tanto para demostrar que sigue vivo
+
+async function guardarLocal(medio, noticias) {
+  const ruta = join(LOCALES, `${medio.id}.json`);
+  let previo = null;
+  try { previo = JSON.parse(await readFile(ruta, 'utf8')); } catch {}
+  const igual = previo && JSON.stringify(previo.noticias) === JSON.stringify(noticias);
+  const edadH = previo ? (Date.now() - new Date(previo.actualizado)) / 36e5 : Infinity;
+  if (igual && edadH < LATIDO_LOCAL_H) return;
+  await mkdir(LOCALES, { recursive: true });
+  await writeFile(ruta, JSON.stringify({ medio: medio.id, actualizado: new Date().toISOString(), noticias }, null, 1));
+  console.log(`  ↳ guardado datos-locales/${medio.id}.json`);
+}
+
+async function obtener(medio) {
+  if (medio.soloLocal && EN_NUBE) {
+    const d = JSON.parse(await readFile(join(LOCALES, `${medio.id}.json`), 'utf8'));
+    return { noticias: d.noticias, local: { actualizado: d.actualizado } };
+  }
+  const noticias = await descargar(medio);
+  if (medio.soloLocal && noticias.length > 0) await guardarLocal(medio, noticias);
+  return { noticias };
+}
+
 // Si un medio falla, se conservan sus últimas noticias de la ejecución anterior.
 let anteriores = [];
 try { anteriores = JSON.parse(await readFile(join(SALIDA, 'noticias.json'), 'utf8')).noticias ?? []; } catch {}
 
-const resultados = await Promise.allSettled(MEDIOS.map(descargar));
+const resultados = await Promise.allSettled(MEDIOS.map(obtener));
 const noticias = [];
 const estado = {};
 resultados.forEach((r, i) => {
   const m = MEDIOS[i];
-  if (r.status === 'fulfilled' && r.value.length > 0) {
-    noticias.push(...r.value);
-    estado[m.id] = { ok: true, total: r.value.length };
-    console.log(`✔ ${m.nombre}: ${r.value.length} noticias`);
+  if (r.status === 'fulfilled' && r.value.noticias.length > 0) {
+    const lista = r.value.noticias;
+    noticias.push(...lista);
+    const edadH = r.value.local ? (Date.now() - new Date(r.value.local.actualizado)) / 36e5 : 0;
+    if (r.value.local && edadH > MAX_EDAD_LOCAL_H) {
+      estado[m.id] = { ok: false, error: `desactualizado: la última descarga desde el PC fue hace ${Math.round(edadH)} h`, conservadas: lista.length, origen: 'local' };
+      console.error(`✘ ${m.nombre}: datos locales de hace ${Math.round(edadH)} h`);
+    } else {
+      estado[m.id] = { ok: true, total: lista.length, ...(r.value.local ? { origen: 'local', actualizado: r.value.local.actualizado } : {}) };
+      console.log(`✔ ${m.nombre}: ${lista.length} noticias${r.value.local ? ' (datos locales)' : ''}`);
+    }
   } else {
     const motivo = r.status === 'fulfilled' ? 'feed sin noticias' : String(r.reason?.message ?? r.reason);
     const previas = anteriores.filter((n) => n.medio === m.id);

@@ -20,6 +20,15 @@ No hay servidor. Es una web estática (`docs/`) y dos scripts que la rellenan:
 | `docs/index.html` | La página. |
 | `.github/workflows/publicar.yml` | Cada 30 minutos (y en cada cambio) ejecuta los scripts y publica en GitHub Pages. |
 
+## Canal Red se descarga desde un PC
+
+Diario Red usa Cloudflare y rechaza a los servidores de GitHub (responde con un desafío anti-bots), aunque deja pasar a un lector normal. Por eso:
+
+- `node scripts/actualizar.mjs` en un PC descarga Canal Red y guarda sus noticias en `datos-locales/canalred.json`, que sí está en el repositorio.
+- En GitHub, el script lee ese archivo en vez de descargarlo.
+- `scripts/subir-canalred.ps1` hace todo el ciclo (descargar, commit y push si hay novedades). Puede programarse en el Programador de tareas de Windows.
+- Si el archivo lleva más de 6 horas sin actualizarse, la web avisa de que Canal Red está desactualizado.
+
 ## Probarlo en local
 
 Hace falta Node 18 o superior.
