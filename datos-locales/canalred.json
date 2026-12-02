@@ -1,7 +1,29 @@
 {
  "medio": "canalred",
- "actualizado": "2026-12-02T16:48:12.786Z",
+ "actualizado": "2026-12-02T17:26:16.307Z",
  "noticias": [
+  {
+   "medio": "canalred",
+   "medioNombre": "Canal Red",
+   "titulo": "La UCO opina que Sánchez tuvo un \"papel relevante y de responsabilidad\" en el 'caso Leire Díez' y pide investigarlo",
+   "resumen": "Los agentes emiten esta opinión basándose únicamente en las conversaciones de las personas ya investigadas, sin pruebas materiales de la implicación de Sánchez",
+   "imagen": "https://www.diario-red.com/media/diariored/images/2026/12/02/2026120217433263203.jpg",
+   "fecha": "2026-12-02T16:56:56.000Z",
+   "seccion": "España",
+   "autor": "Diario Red / EP",
+   "url": "https://www.diario-red.com/espana/uco-opina-que-sanchez-tuvo-papel-relevante-responsabilidad-caso-leire-diez-pide-investigarlo/20261202175656081327.html"
+  },
+  {
+   "medio": "canalred",
+   "medioNombre": "Canal Red",
+   "titulo": "La UCO conjetura que Sánchez se reunió con Cerdán, Leire y otros investigados para poner en marcha la presunta trama",
+   "resumen": "La Guardia Civil indica que habrían participado en ellas Cerdán, Díez, el empresario Javier Pérez Dolset, la periodista Patricia López —ya fallecida— y \"también, y con base en estos indicios, Pedro Sánchez\"",
+   "imagen": "https://www.diario-red.com/media/diariored/images/2026/12/02/2026120217482246983.jpg",
+   "fecha": "2026-12-02T16:56:42.000Z",
+   "seccion": "España",
+   "autor": "Diario Red / EP",
+   "url": "https://www.diario-red.com/espana/uco-conjetura-que-sanchez-reunio-cerdan-leire-otros-investigados-poner-marcha-presunta-trama/20261202175642081329.html"
+  },
   {
    "medio": "canalred",
    "medioNombre": "Canal Red",
@@ -111,28 +133,6 @@
    "seccion": "España",
    "autor": "Raúl Solís",
    "url": "https://www.diario-red.com/espana/adelante-inma-nieto/20261202085220081316.html"
-  },
-  {
-   "medio": "canalred",
-   "medioNombre": "Canal Red",
-   "titulo": "Muere Michael Caine, leyenda del cine británico y doble ganador del Óscar, a los 93 años",
-   "resumen": "Su familia anunció que el actor murió en paz en su casa, rodeado de su esposa, Shakira, y de sus hijos y nietos",
-   "imagen": "https://www.diario-red.com/media/diariored/images/2026/12/02/2026120200015987624.jpg",
-   "fecha": "2026-12-02T05:00:00.000Z",
-   "seccion": "Cultura",
-   "autor": "Europa Press",
-   "url": "https://www.diario-red.com/cultura/muere-michael-caine-leyenda-cine-britanico-doble-ganador-oscar-93-anos/20261202000247081305.html"
-  },
-  {
-   "medio": "canalred",
-   "medioNombre": "Canal Red",
-   "titulo": "Colonos israelíes incendian y vandalizan dos iglesias y un monasterio en nuevos ataques en Cisjordania",
-   "resumen": "Netanyahu expresa su \"firme condena\" mientras el Gobierno palestino exige una \"respuesta firme\" de la comunidad internacional",
-   "imagen": "https://www.diario-red.com/media/diariored/images/2026/12/01/2026120123593021183.jpg",
-   "fecha": "2026-12-02T05:00:00.000Z",
-   "seccion": "Internacional",
-   "autor": "Diario Red / EP",
-   "url": "https://www.diario-red.com/internacional/colonos-israelies-incendian-vandalizan-dos-iglesias-monasterio-nuevos-ataques-cisjordania/20261202000014081303.html"
   }
  ]
 }
