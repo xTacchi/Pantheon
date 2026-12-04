@@ -18,7 +18,7 @@ No hay servidor. Es una web estática (`docs/`) y dos scripts que la rellenan:
 | `scripts/datos.mjs` | Descarga series del INE y Eurostat y genera `docs/datos.json` y `docs/datos.js`. |
 | `docs/medios.js` | Información de cada medio (a mano, con sus fuentes). |
 | `docs/index.html` | La página. |
-| `.github/workflows/publicar.yml` | Cada 30 minutos (y en cada cambio) ejecuta los scripts y publica en GitHub Pages. |
+| `.github/workflows/publicar.yml` | Dos veces por hora (si GitHub no lo retrasa) y en cada cambio, ejecuta los scripts y publica en GitHub Pages. |
 
 ## Canal Red se descarga desde un PC
 
